@@ -1,0 +1,8 @@
+---
+- name: check the connectivity
+  hosts: localhost
+  tasks: 
+   - name:
+     ansible.builtin.file:
+      path: /root/ansible.txt
+      state: touch

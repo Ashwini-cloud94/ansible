@@ -1,0 +1,55 @@
+---
+- name: LAMP setup on Amazon Linux
+  hosts: localhost
+  become: yes
+  tasks:
+
+    # install httpd
+    - name: install httpd
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+
+    # install mariadb server
+    - name: install mariadb server
+      ansible.builtin.dnf:
+        name: mariadb105-server
+        state: present
+
+    # install php
+    - name: install php packages
+      ansible.builtin.dnf:
+        name:
+          - php
+          - php-fpm
+        state: present
+
+    # start and enable httpd
+    - name: start and enable httpd
+      ansible.builtin.systemd:
+        name: httpd
+        state: started
+        enabled: true
+
+    # start and enable mariadb
+    - name: start and enable mariadb
+      ansible.builtin.systemd:
+        name: mariadb
+        state: started
+        enabled: true
+
+    # start and enable php-fpm
+    - name: start and enable php-fpm
+      ansible.builtin.systemd:
+        name: php-fpm
+        state: started
+        enabled: true
+
+    # deploy php test file
+    - name: deploy php info page
+      ansible.builtin.copy:
+        dest: /var/www/html/index.php
+        content: |
+          <?php
+          phpinfo();
+          ?>
